@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b14">
+<title>MY 24 HOURS</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #070b14;
+  color: #f4f8ff;
+  font-family: Arial, sans-serif;
+  padding: 18px;
+}
+
+.app {
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #38bdf8;
+}
+
+.date {
+  color: #9aabc2;
+  font-size: 12px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #12305b, #101827);
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid #24466d;
+}
+
+.hero small {
+  color: #38bdf8;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.hero p {
+  color: #b7c6da;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.stats div {
+  background: #07111f;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #29415f;
+}
+
+.stats h2 {
+  font-size: 20px;
+}
+
+.stats p {
+  font-size: 12px;
+}
+
+.progress {
+  background: #263650;
+  height: 9px;
+  border-radius: 20px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+#progressBar {
+  width: 0%;
+  height: 100%;
+  background: #38bdf8;
+  transition: .3s;
+}
+
+#progressText {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+button {
+  background: #087db5;
+  color: white;
+  border: none;
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.secondary {
+  background: #17263d;
+  border: 1px solid #34506e;
+}
+
+h2.section-title {
+  font-size: 19px;
+  margin: 25px 0 8px;
+}
+
+.hint {
+  color: #9aabc2;
+  font-size: 12px;
+}
+
+.schedule {
+  margin-top: 15px;
+  display: grid;
+  gap: 10px;
+}
+
+.task {
+  background: #101a2c;
+  border: 1px solid #263650;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.time {
+  color: #38bdf8;
+  min-width: 85px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.details {
+  flex: 1;
+}
+
+.details h3 {
+  font-size: 14px;
+}
+
+.details p {
+  color: #9aabc2;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.task input {
+  width: 19px;
+  height: 19px;
+  accent-color: #38bdf8;
+}
+
+.task.done {
+  opacity: .55;
+}
+
+.task.done h3 {
+  text-decoration: line-through;
+}
+
+.note {
+  margin-top: 22px;
+  padding: 14px;
+  background: #10233a;
+  border: 1px solid #29415f;
+  border-radius: 12px;
+  color: #c5d5e8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #71839d;
+  font-size: 11px;
+  margin: 25px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">MY <span>24</span> HOURS</div>
+  <div class="date" id="today"></div>
+</header>
+
+<section class="hero">
+  <small>YOUR DAILY CONTROL CENTER</small>
+  <h1>आज का दिन, तुम्हारे नियंत्रण में।</h1>
+  <p>पढ़ाई, दुकान, आराम और नींद — हर काम सही समय पर।</p>
+
+  <div class="stats">
+    <div>
+      <h2>4.5h</h2>
+      <p>पढ़ाई</p>
+    </div>
+    <div>
+      <h2>9h</h2>
+      <p>दुकान</p>
+    </div>
+    <div>
+      <h2>8h</h2>
+      <p>नींद</p>
+    </div>
+  </div>
+
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
+  <p id="progressText">आज के 0 / 12 काम पूरे</p>
+</section>
+
+<div class="buttons">
+  <button onclick="enableNotifications()">🔔 Notifications चालू करें</button>
+  <button class="secondary" onclick="testNotification()">Test Notification</button>
+</div>
+
+<h2 class="section-title">आज का टाइमटेबल</h2>
+<p class="hint">काम पूरा होने पर टिक लगाओ।</p>
+
+<div class="schedule" id="schedule"></div>
+
+<div class="note">
+  ध्यान दें: Notifications के लिए ब्राउज़र की अनुमति जरूरी है।
+  इस आसान संस्करण में रिमाइंडर ऐप खुले रहने पर काम करेंगे।
+  ऐप बंद होने पर नोटिफिकेशन की गारंटी नहीं है।
+</div>
+
+<footer>
+  MY 24 HOURS • Stay Consistent
+</footer>
+
+</div>
+
+<script>
+const tasks = [
+  ["06:00 AM", "पढ़ाई – Session 1", "Maths / Physics की पढ़ाई।"],
+  ["07:30 AM", "नाश्ता और ब्रेक", "नाश्ता करो और थोड़ा आराम करो।"],
+  ["08:00 AM", "Chemistry Revision", "फॉर्मूले और रिएक्शन दोहराओ।"],
+  ["08:30 AM", "दुकान की तैयारी", "दुकान जाने की तैयारी करो।"],
+  ["09:00 AM", "दुकान का समय", "दुकान का काम शुरू करो।"],
+  ["01:00 PM", "लंच ब्रेक", "खाना खाओ और आराम करो।"],
+  ["01:30 PM", "दुकान का समय", "दुकान का काम जारी रखो।"],
+  ["06:30 PM", "आराम और फ्रेश होना", "थोड़ा आराम करो।"],
+  ["07:00 PM", "पढ़ाई – Session 2", "Physics / Chemistry के सवाल लगाओ।"],
+  ["08:30 PM", "रात का खाना", "डिनर का समय।"],
+  ["09:00 PM", "पढ़ाई – Session 3", "Hindi / English / PYQ।"],
+  ["10:00 PM", "सोने का समय", "फोन रखो और आराम करो।"]
+];
+
+const schedule = document.getElementById("schedule");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("hi-IN", {
+    weekday: "short",
+    day: "numeric",
+    month: "short"
+  });
+
+const storageKey = "my24hours-" + new Date().toDateString();
+
+let completed = JSON.parse(
+  localStorage.getItem(storageKey) || "[]"
+);
+
+function renderTasks() {
+  schedule.innerHTML = "";
+
+  tasks.forEach((task, index) => {
+    const row = document.createElement("label");
+
+    row.className = "task" +
+      (completed.includes(index) ? " done" : "");
+
+    row.innerHTML = `
+      <div class="time">${task[0]}</div>
+      <div class="details">
+        <h3>${task[1]}</h3>
+        <p>${task[2]}</p>
+      </div>
+      <input type="checkbox"
+        ${completed.includes(index) ? "checked" : ""}>
+    `;
+
+    row.querySelector("input").addEventListener("change", e => {
+      if (e.target.checked) {
+        completed.push(index);
+      } else {
+        completed = completed.filter(i => i !== index);
+      }
+
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify(completed)
+      );
+
+      renderTasks();
+    });
+
+    schedule.appendChild(row);
+  });
+
+  const percent = (completed.length / tasks.length) * 100;
+
+  progressBar.style.width = percent + "%";
+
+  progressText.textContent =
+    `आज के ${completed.length} / ${tasks.length} काम पूरे`;
+}
+
+renderTasks();
+
+async function enableNotifications() {
+  if (!("Notification" in window)) {
+    alert("इस ब्राउज़र में Notifications उपलब्ध नहीं हैं।");
+    return;
+  }
+
+  const permission = await Notification.requestPermission();
+
+  if (permission === "granted") {
+    alert("Notifications की अनुमति मिल गई!");
+    startReminders();
+  } else {
+    alert("ब्राउज़र Settings में Notifications की अनुमति दें।");
+  }
+}
+
+function testNotification() {
+  if (!("Notification" in window) ||
+      Notification.permission !== "granted") {
+    alert("पहले Notifications चालू करें।");
+    return;
+  }
+
+  new Notification("MY 24 HOURS", {
+    body: "टेस्ट सफल! तुम्हारा रिमाइंडर तैयार है।"
+  });
+}
+
+let timers = [];
+
+function startReminders() {
+  timers.forEach(clearTimeout);
+  timers = [];
+
+  if (!("Notification" in window) ||
+      Notification.permission !== "granted") return;
+
+  const times = [
+    "06:00", "07:30", "08:00", "08:30",
+    "09:00", "13:00", "13:30", "18:30",
+    "19:00", "20:30", "21:00", "22:00"
+  ];
+
+  const now = new Date();
+
+  tasks.forEach((task, index) => {
+    const [hour, minute] = times[index].split(":").map(Number);
+
+    const target = new Date();
+    target.setHours(hour, minute, 0, 0);
+
+    if (target <= now) return;
+
+    const delay = target.getTime() - now.getTime();
+
+    timers.push(setTimeout(() => {
+      new Notification("MY 24 HOURS – " + task[1], {
+        body: task[2]
+      });
+
+      startReminders();
+    }, delay));
+  });
+}
+
+if ("Notification" in window &&
+    Notification.permission === "granted") {
+  startReminders();
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) startReminders();
+});
+</script>
+
+</body>
+</html>
